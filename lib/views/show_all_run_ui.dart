@@ -93,12 +93,18 @@ class _ShowAllRunUiState extends State<ShowAllRunUi> {
               physics: const AlwaysScrollableScrollPhysics(),
               padding: const EdgeInsets.fromLTRB(16, 16, 16, 96),
               children: [
-                const Center(child: RunLogo(size: 240)),
+                // รูปโลโก้มีขอบโปร่งใสด้านล่าง ตัดความสูงออก 15%
+                // เพื่อให้ "วิ่งกันเถอะ" ขยับขึ้นมาชิดโลโก้
+                const Align(
+                  alignment: Alignment.topCenter,
+                  heightFactor: 0.85,
+                  child: RunLogo(size: 240),
+                ),
                 const Text(
                   'วิ่งกันเถอะ',
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                    fontSize: 34,
+                    fontSize: 28,
                     fontWeight: FontWeight.w700,
                     fontStyle: FontStyle.italic,
                     color: AppColors.primary,
